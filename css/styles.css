@@ -111,7 +111,7 @@ h3, h4 {
   letter-spacing: -.04em;
 }
 
-h1 { font-size: clamp(3.6rem, 8.7vw, 9rem); }
+h1 { font-size: clamp(3.6rem, 5.7vw, 4rem); }
 h2 { font-size: clamp(2.6rem, 5.1vw, 5.6rem); }
 h3 { font-size: clamp(1.35rem, 2vw, 2rem); }
 

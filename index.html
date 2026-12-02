@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | Pien van Kalkeren</title>
     <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/picturebook.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
 </head>
-<body class="home">
+<body class="home picture-book mood-picture">
     <header>
         <nav>
             <a href="./index.html">Pien van Kalkeren</a>
@@ -28,13 +29,36 @@
   
     <main>
         <section>
-            <div>
+            <div class="hero-copy">
                 <h1>
                     <span>Hello</span>
                     <span>I'm Pien van Kalkeren</span>
                 </h1>
                     <p>UX design student with a background in animal care</p>
                          <a href="./projecten.html">View My Work</a>
+            </div>
+
+            <div class="hero-collage show-one" aria-label="Switch between featured photos">
+                <figure class="hero-polaroid hero-polaroid-one">
+                    <img src="./Image/Plasticsoupapp.png" alt="Plastic Soup app project">
+                    <figcaption>Plastic Soup app</figcaption>
+                </figure>
+                <figure class="hero-polaroid hero-polaroid-two">
+                    <img src="./Image/fotos/birds.JPG" alt="Bird in nature">
+                    <figcaption>Henry said it's nice to meet you</figcaption>
+                </figure>
+
+                <div class="hero-photo-switcher" role="group" aria-label="Choose a photo">
+                    <button type="button" class="hero-photo-dot is-active" data-photo="one" aria-label="Show Plastic Soup app photo" aria-pressed="true">01</button>
+                    <button type="button" class="hero-photo-dot" data-photo="two" aria-label="Show bird photo" aria-pressed="false">02</button>
+                </div>
+            </div>
+
+            <div class="visual-mood" role="group" aria-label="Choose a visual mood">
+                <span>Mood</span>
+                <button type="button" class="mood-button is-active" data-mood="picture" aria-pressed="true">01 Picture book</button>
+                <button type="button" class="mood-button" data-mood="polaroid" aria-pressed="false">02 Polaroid</button>
+                <button type="button" class="mood-button" data-mood="field" aria-pressed="false">03 Field notes</button>
             </div>
         </section>
 
@@ -105,7 +129,7 @@
 
                     <article class="story-panel story-design">
                         <img src="./Image/animalcare2darkmode.png" alt="Design and digital work" />
-                        <p>I design for people, not just screens. I want my work to feel useful, human, and meaningful in the real world. The goal is not only to make something look beautiful, but to make life a little better through it.</p>
+                        <p>I want my work to feel useful, human, and meaningful in the real world. The goal is not only to make something look beautiful, but to make life a little better through it.</p>
                     </article>
                 </div>
             </div>

@@ -163,4 +163,69 @@ if (galleryModal && galleryModalImage && galleryModalTitle && galleryModalText) 
     });
 }
 
+const moodButtons = document.querySelectorAll('.mood-button');
+
+if (moodButtons.length) {
+    const savedMood = localStorage.getItem('pien-visual-mood');
+
+    const setVisualMood = (mood, persist = true) => {
+        document.body.classList.remove('mood-picture', 'mood-polaroid', 'mood-field');
+        document.body.classList.add(`mood-${mood}`);
+
+        moodButtons.forEach((button) => {
+            const isActive = button.dataset.mood === mood;
+            button.classList.toggle('is-active', isActive);
+            button.setAttribute('aria-pressed', String(isActive));
+        });
+
+        if (persist) {
+            localStorage.setItem('pien-visual-mood', mood);
+        }
+    };
+
+    moodButtons.forEach((button) => {
+        button.addEventListener('click', () => setVisualMood(button.dataset.mood));
+    });
+
+    if (savedMood && ['picture', 'polaroid', 'field'].includes(savedMood)) {
+        setVisualMood(savedMood, false);
+    }
+}
+
+const heroCollage = document.querySelector('.hero-collage');
+const heroPhotoButtons = document.querySelectorAll('.hero-photo-dot');
+
+if (heroCollage && heroPhotoButtons.length) {
+    const setHeroPhoto = (photo) => {
+        heroCollage.classList.toggle('show-one', photo === 'one');
+        heroCollage.classList.toggle('show-two', photo === 'two');
+
+        heroPhotoButtons.forEach((button) => {
+            const isActive = button.dataset.photo === photo;
+            button.classList.toggle('is-active', isActive);
+            button.setAttribute('aria-pressed', String(isActive));
+        });
+    };
+
+    heroPhotoButtons.forEach((button) => {
+        button.addEventListener('click', () => setHeroPhoto(button.dataset.photo));
+    });
+
+    let swipeStartX = null;
+
+    heroCollage.addEventListener('touchstart', (event) => {
+        swipeStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+
+    heroCollage.addEventListener('touchend', (event) => {
+        if (swipeStartX === null) return;
+
+        const swipeDistance = event.changedTouches[0].clientX - swipeStartX;
+        if (Math.abs(swipeDistance) > 45) {
+            setHeroPhoto(swipeDistance > 0 ? 'one' : 'two');
+        }
+        swipeStartX = null;
+    }, { passive: true });
+}
+
 
